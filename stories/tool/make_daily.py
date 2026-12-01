@@ -1,4 +1,4 @@
-"""Daily engagement stories (history 'on this day' + fun POV/Story Time) from stories/tool/daily.json -> stories/out/<id>.jpg"""
+"""Daily engagement stories (engagement question/choice + fun POV/Story Time; history kind retired 29 Nov 2026) from stories/tool/daily.json -> stories/out/<id>.jpg"""
 import base64, json, pathlib
 from playwright.sync_api import sync_playwright
 REPO = pathlib.Path(__file__).resolve().parents[2]; TOOL = REPO / 'stories/tool'
@@ -33,11 +33,28 @@ def fun(e):
  <div style="align-self:center;margin-top:30px;font-weight:900;font-size:50px;color:#fff;text-shadow:0 4px 14px rgba(0,0,0,.4)">{e['cta']}</div>
 </div>{FOOT}</body>"""
 
+def engagement(e):
+    opts = ''.join(f'<div style="flex:1;min-width:280px;background:#fff;color:#0B2A6B;border-radius:30px;padding:18px 26px 30px;font-weight:900;font-size:62px;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.3)">{o}</div>' for o in e.get('options', []))
+    opts = f'<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:28px;width:100%;margin-top:16px">{opts}</div>' if opts else ''
+    sub = f'<div style="font-weight:700;font-size:50px;line-height:1.45;color:#E8F4FF">{e["sub"]}</div>' if e.get('sub') else ''
+    return f"""<body style="background:radial-gradient(circle at 50% 30%,#1D4FA8 0%,#0B2A6B 50%,#061636 100%)">
+<div style="position:absolute;top:480px;left:70px;right:70px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:34px">
+ <div style="font-weight:900;font-size:44px;color:#0B2A6B;background:#FFD54A;border-radius:999px;padding:2px 40px 12px">{e.get('tag', '💬 جاوبنا')}</div>
+ <div style="font-size:140px;line-height:1.1">{e['icon']}</div>
+ <div style="font-weight:900;font-size:92px;line-height:1.3;color:#fff">{e['q']}</div>
+ {sub}{opts}
+ <div style="margin-top:40px;font-weight:900;font-size:56px;color:#fff;background:#E53935;border-radius:26px;padding:8px 44px 20px;box-shadow:0 12px 30px rgba(0,0,0,.35)">{e['cta']}</div>
+</div>{FOOT}</body>"""
+
+import sys
+ONLY = set(sys.argv[1:])  # optional: ids to render
 items = json.loads((TOOL / 'daily.json').read_text(encoding='utf8'))
 with sync_playwright() as p:
     br = p.chromium.launch(); pg = br.new_page(viewport={'width': 1080, 'height': 1920})
     for e in items:
-        body = history(e) if e['kind'] == 'history' else fun(e)
+        if ONLY and e['id'] not in ONLY:
+            continue
+        body = {'history': history, 'fun': fun, 'engagement': engagement}[e['kind']](e)
         pg.set_content(f"<html><head><style>{BASE}</style></head>{body}</html>"); pg.wait_for_timeout(250)
         pg.screenshot(path=str(REPO / f"stories/out/{e['id']}.jpg"), type='jpeg', quality=90); print(e['id'])
     br.close()

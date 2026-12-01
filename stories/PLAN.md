@@ -3,15 +3,16 @@
 Brand: Redam Travel Agency (Metricool brand id `7671028`, timezone Africa/Casablanca).
 WhatsApp 060 905 06 21 · www.redamtravel.com · Contact@redamtravel.com
 
-## Rhythm — 5 stories per day (Africa/Casablanca), facebook + instagram, type STORY, no text
-- **10:00** offer image story from `stories/out/s_*.jpg` (audience peak of the day)
-- **12:30** engagement image story from `stories/out/q_*.jpg` or `t_*.jpg` (questions, this-or-that, tips)
-- **15:00** motion offer video `stories/motion/m_*.mp4` (8 s zoom of an offer story)
-- **18:00** real video ≤ 60 s (testimonials / offer videos, list below) (evening peak)
-- **21:00** engagement image story `q_*`/`t_*` (not the same one as 12:30 that day)
-- **08:30 daily**: 'بحال اليوم فالتاريخ' story `stories/out/h_MMDD.jpg` (made by `stories/tool/make_daily.py` from `stories/tool/daily.json`, kind history). Facts must be real and verified with a web search for that exact date; prefer travel/discovery/Morocco events; no politics/conflicts/deaths.
-- **20:00 daily**: fun 'POV / Story Time' story `stories/out/f_MMDD.jpg` (kind fun): relatable travel humour written as a scenario (POV/Story Time), never presented as a real customer's testimonial.
-- **Fridays 09:00** extra story: جمعة مباركة image `stories/out/j_1..j_4.jpg` (made by `stories/tool/make_jumua.py`), rotate one per Friday, no sales text.
+## Rhythm — since 2 Dec 2026: max 4 stories per day (+ Friday), chosen for INTERACTION
+(Owner request 29 Nov 2026: ~67 FB stories/week got 0 views; stories were ~4% of IG views. Quality over quantity.)
+facebook + instagram, type STORY, no text, Africa/Casablanca:
+- **10:00 OFFER** image `stories/out/s_*.jpg` with a reply CTA on the image ("صيفط لينا «بغيت» فالميساج") — only offers still valid (date limits below). Offer CTA set via `cta` in `stories/tool/stories.json`.
+- **12:30 ENGAGEMENT** question/choice story `stories/out/e_MMDD.jpg` (kind `engagement` in `stories/tool/daily.json`: icon, q, optional sub, optional options[], cta). One clear question that invites a reply.
+- **18:00 REAL client trip video** `stories/clients_cta/<name>_cta.mp4` = client clip from `clients/stories/` (use the `_nr` crop when one exists — owner cropped out) + 2.5 s end card "عجباتك الأجواء؟ جاوبنا على الستوري / واتساب 060 905 06 21" (made by `stories/tool/make_client_cta.py <clip>...`). Do not use VID-20200817-WA0016 (swimwear), VID-20200817-WA0015 and VID_20190713_153009 (man in frame may be the owner — confirm first).
+- **21:00 FUN** POV / Story Time `stories/out/f_MMDD.jpg` (kind `fun`), relatable group-trip humour with "تاغي صاحبك / صيفطها لصاحبك" CTA. Never presented as a real customer's story/testimonial.
+- **Fridays 09:00** جمعة مباركة `stories/out/j_1..j_4.jpg` (rotation: 27 Nov j_1, 4 Dec j_2, 11 Dec j_3, 18 Dec j_4, …) — the only 5th story.
+- Retired: 08:30 history (h_*), 15:00 motion (m_*), 20:00 fun, and the 11:15/13:45/16:30/22:15 client photo slots. Leave already-scheduled ones; do not create new ones.
+- Render: `python3 stories/tool/make_daily.py [ids…]` (only the given ids when ids are passed).
 - Never put the same offer twice on the same day; do not repeat an asset within 4 days (questions within 7 days).
 - Media URLs are public raw GitHub links:
   `https://raw.githubusercontent.com/lamsreda-cmd/redam-media/main/<path>`
@@ -30,7 +31,7 @@ s_qods, s_ouzoud, s_omra_chaaban, s_grand_sud, s_q_teambuilding, s_omra_ramadan,
 s_site, s_nos_offres, s_reservez
 
 Date-bound offers — do NOT schedule after these dates (or edit the sub-line first):
-- s_omra_11999: departures 10/11, 24/11, 22/12/2026 → drop after 2026-12-20
+- s_omra_11999: departures 10/11, 24/11, 22/12/2026 → drop after 2026-12-20 (sub-line now shows only 22/12)
 - s_omra_istanbul: next departure 04/12/2026 → drop after 2026-12-01
 - s_qods: next departure 25/11/2026 → drop after 2026-11-22
 - s_omra_chaaban: trip 17/01/2027 → drop after 2027-01-10

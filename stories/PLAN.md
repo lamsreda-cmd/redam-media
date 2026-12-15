@@ -10,12 +10,20 @@ facebook + instagram, type STORY, no text, Africa/Casablanca:
 - **12:30 ENGAGEMENT** question/choice story `stories/out/e_MMDD.jpg` (kind `engagement` in `stories/tool/daily.json`: icon, q, optional sub, optional options[], cta). One clear question that invites a reply.
 - **18:00 REAL client trip video** `stories/clients_cta/<name>_cta.mp4` = client clip from `clients/stories/` (use the `_nr` crop when one exists — owner cropped out) + 2.5 s end card "عجباتك الأجواء؟ جاوبنا على الستوري / واتساب 060 905 06 21" (made by `stories/tool/make_client_cta.py <clip>...`). Do not use VID-20200817-WA0016 (swimwear), VID-20200817-WA0015 and VID_20190713_153009 (man in frame may be the owner — confirm first).
 - **21:00 FUN** POV / Story Time `stories/out/f_MMDD.jpg` (kind `fun`), relatable group-trip humour with "تاغي صاحبك / صيفطها لصاحبك" CTA. Never presented as a real customer's story/testimonial.
-- **Fridays 09:00** جمعة مباركة `stories/out/j_1..j_4.jpg` (rotation: 27 Nov j_1, 4 Dec j_2, 11 Dec j_3, 18 Dec j_4, …) — the only 5th story.
+- **Fridays 09:00** جمعة مباركة `stories/out/j_1..j_4.jpg` (rotation: 27 Nov j_1, 4 Dec j_2, 11 Dec j_3, 18 Dec j_4, 25 Dec j_1, …) — the only 5th story.
 - Retired: 08:30 history (h_*), 15:00 motion (m_*), 20:00 fun, and the 11:15/13:45/16:30/22:15 client photo slots. Leave already-scheduled ones; do not create new ones.
 - Render: `python3 stories/tool/make_daily.py [ids…]` (only the given ids when ids are passed).
 - Never put the same offer twice on the same day; do not repeat an asset within 4 days (questions within 7 days).
 - Media URLs are public raw GitHub links:
   `https://raw.githubusercontent.com/lamsreda-cmd/redam-media/main/<path>`
+
+## Schedule log
+- 2–8 Dec 2026: scheduled; Instagram published, **every Facebook story failed** ("Error getting Page Access Token", since 1 Dec → the owner must reconnect Facebook in Metricool).
+- 9–15 Dec 2026: nothing was scheduled (gap).
+- 16–22 Dec 2026 (offer / client video / Friday; engagement = e_MMDD, fun = f_MMDD):
+  16 s_omra_11999 / VID-20191119-WA0047_nr · 17 s_ouzoud / VID_54511018_052139_010 · 18 s_dakhla / VID-20200824-WA0017_nr + j_4 ·
+  19 s_omra_chaaban / VID-20210529-WA0011_nr · 20 s_grand_sud / VID_20191109_125919_nr · 21 s_merzouga_ouarzazat / VID-20200809-WA0091 ·
+  22 s_marrakech / VID_20190908_173436_nr. Next week: start with s_omra_ramadan; s_omra_11999 is expired.
 
 ## Engagement stories (`stories/out/`)
 q_mz_or_dakhla, t_why_us, q_omra_ana, t_sahara_bag, q_jmel, t_weekend, q_tag_friend, q_istanbul_tunis,
